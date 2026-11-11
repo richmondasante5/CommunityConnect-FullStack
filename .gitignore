@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+.idea/
+*.iml
+target/
+
+CommunityConnect-legacy/
+
+node_modules/
+dist/
