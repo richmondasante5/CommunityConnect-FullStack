@@ -1,6 +1,8 @@
 spring:
   application:
     name: communityconnect-backend
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
   datasource:
     url: ${DB_URL}
@@ -11,6 +13,21 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: false
+    open-in-view: false
 
 server:
   port: 8080
+
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  moderation:
+    enabled: ${AI_MODERATION_ENABLED:true}
+    api-key: ${API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+    model: ${OPENAI_MODERATION_MODEL:omni-moderation-latest}
+  bootstrap-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}

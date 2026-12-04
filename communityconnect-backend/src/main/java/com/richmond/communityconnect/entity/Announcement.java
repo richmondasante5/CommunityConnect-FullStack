@@ -1,6 +1,8 @@
 
 package com.richmond.communityconnect.entity;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
@@ -28,6 +30,7 @@ public class Announcement extends CommunityItem {
     private OffsetDateTime reviewedAt;
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
+    @ColumnDefault("CURRENT_TIMESTAMP")
     private OffsetDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)

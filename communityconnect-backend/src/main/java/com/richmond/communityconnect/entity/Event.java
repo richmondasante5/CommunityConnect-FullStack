@@ -1,6 +1,8 @@
 
 package com.richmond.communityconnect.entity;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
@@ -37,6 +39,7 @@ public class Event extends CommunityItem {
     private OffsetDateTime reviewedAt;
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
+    @ColumnDefault("CURRENT_TIMESTAMP")
     private OffsetDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
@@ -74,6 +77,11 @@ public class Event extends CommunityItem {
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }
 
+    public void setEventLocation(String eventLocation) {
+        this.eventLocation = eventLocation;
+    }
+    public void setStartsAt(OffsetDateTime startsAt) { this.startsAt = startsAt; }
+    public void setEndsAt(OffsetDateTime endsAt) { this.endsAt = endsAt; }
     public void setStatus(PublicationStatus status) { this.status = status; }
     public void setModerationStatus(ModerationStatus moderationStatus) {
         this.moderationStatus = moderationStatus;

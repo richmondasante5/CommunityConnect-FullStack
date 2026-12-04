@@ -1,6 +1,8 @@
 
 package com.richmond.communityconnect.entity;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
@@ -32,6 +34,7 @@ public class User {
     private UserRole role = UserRole.RESIDENT;
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
+    @ColumnDefault("CURRENT_TIMESTAMP")
     private OffsetDateTime createdAt;
 
     protected User() {

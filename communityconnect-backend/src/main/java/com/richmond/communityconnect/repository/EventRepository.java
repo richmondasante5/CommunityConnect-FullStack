@@ -9,4 +9,8 @@ import java.util.List;
 public interface EventRepository extends JpaRepository<Event, Long> {
 
     List<Event> findByStatusOrderByStartsAtAsc(PublicationStatus status);
+
+    List<Event> findByCreatedByIdOrderByCreatedAtDesc(Long userId);
+
+    List<Event> findByStatusOrderByCreatedAtAsc(PublicationStatus status);
 }

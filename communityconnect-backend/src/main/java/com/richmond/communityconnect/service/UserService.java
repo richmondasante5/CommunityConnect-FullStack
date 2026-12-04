@@ -4,6 +4,7 @@ package com.richmond.communityconnect.service;
 import com.richmond.communityconnect.dto.RegisterRequest;
 import com.richmond.communityconnect.dto.UserResponse;
 import com.richmond.communityconnect.entity.User;
+import com.richmond.communityconnect.exception.ResourceNotFoundException;
 import com.richmond.communityconnect.repository.UserRepository;
 import jakarta.persistence.EntityManager;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -45,7 +46,8 @@ public class UserService {
                 request.firstName().trim(),
                 request.lastName().trim(),
                 email,
-                request.phoneNumber(),
+                request.phoneNumber() == null || request.phoneNumber().isBlank()
+                        ? null : request.phoneNumber().trim(),
                 passwordEncoder.encode(request.password())
         );
 
@@ -62,15 +64,7 @@ public class UserService {
             );
         }
 
-        return new UserResponse(
-                user.getId(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.getEmail(),
-                user.getPhoneNumber(),
-                user.getRole(),
-                user.getCreatedAt()
-        );
+        return UserResponse.from(user);
     }
 
 
@@ -79,17 +73,16 @@ public class UserService {
 
         User user = userRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("User not found"));
+                        new ResourceNotFoundException("User not found"));
 
-        return new UserResponse(
-                user.getId(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.getEmail(),
-                user.getPhoneNumber(),
-                user.getRole(),
-                user.getCreatedAt()
-        );
+        return UserResponse.from(user);
     }
 
+    @Transactional(readOnly = true)
+    public UserResponse getUserByEmail(String email) {
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+        return UserResponse.from(user);
+    }
 }

@@ -1,6 +1,8 @@
 
 package com.richmond.communityconnect.entity;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -14,6 +16,7 @@ public class WasteSchedule extends CommunityItem {
 
     @Column(name = "created_at", nullable = false,
             insertable = false, updatable = false)
+    @ColumnDefault("CURRENT_TIMESTAMP")
     private OffsetDateTime createdAt;
 
     protected WasteSchedule() {}
